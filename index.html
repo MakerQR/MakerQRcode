@@ -4,127 +4,102 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>QR Studio — онлайн генератор QR-кодов</title>
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
+<div class="bg"><i></i><i></i></div>
+
 <header class="top">
-  <div class="logo"><span class="logo-mark">▦</span> QR Studio</div>
+  <div class="logo"><span class="mark">▦</span> QR Studio</div>
   <div class="top-actions">
-    <button class="btn ghost" id="styleBtn">🎨 Оформление QR</button>
+    <button class="btn ghost js-style">🎨 Оформление QR</button>
     <button class="btn ghost" id="historyBtn">🕘 История</button>
   </div>
 </header>
 
-<noscript><p style="padding:20px;color:#fff">Для работы генератора включите JavaScript.</p></noscript>
-<main class="layout">
-  <!-- РЕДАКТОР -->
-  <section class="card">
-    <h2>Редактор</h2>
+<section class="hero">
+  <h1>Создавайте <span>стильные QR-коды</span> за секунды</h1>
+  <p>Выберите, что зашифровать, настройте цвета и форму, нажмите «Сгенерировать» и скачайте в нужном формате.</p>
+  <div class="feats"><span>⚡ Без регистрации</span><span>🔒 Всё в вашем браузере</span><span>🎨 Свой стиль</span><span>💾 PNG · JPEG · WEBP · SVG</span></div>
+</section>
+<noscript><p class="hint" style="text-align:center">Для работы генератора включите JavaScript.</p></noscript>
 
-    <label class="lbl">Что зашифровать</label>
+<main class="layout">
+  <section class="card">
+    <h2><b class="step">1</b> Что зашифровать</h2>
     <div class="chips" id="typeChips"></div>
     <div id="fields" class="fields"></div>
 
-    <div class="row">
-      <div>
-        <label class="lbl">Цвет кода</label>
-        <input type="color" id="fg" value="#1a1a2e">
-      </div>
-      <div>
-        <label class="lbl">Цвет фона</label>
-        <input type="color" id="bg" value="#ffffff">
-      </div>
-      <div>
-        <label class="lbl">Размер</label>
-        <select id="size">
-          <option value="300">300 px</option>
-          <option value="500">500 px</option>
-          <option value="800">800 px</option>
-          <option value="1000">1000 px</option>
-        </select>
-      </div>
-    </div>
+    <h2 class="mt"><b class="step">2</b> Цвета и параметры</h2>
+    <label class="lbl">Готовые темы</label>
+    <div class="chips" id="themes"></div>
 
     <div class="row">
-      <div class="grow">
-        <label class="lbl">Уровень коррекции ошибок</label>
-        <select id="ec">
-          <option value="L">L — 7%</option>
-          <option value="M">M — 15%</option>
-          <option value="Q">Q — 25%</option>
-          <option value="H">H — 30% (лучше с логотипом)</option>
-        </select>
-      </div>
-      <div class="grow">
-        <label class="lbl">Логотип в центре</label>
-        <input type="file" id="logo" accept="image/*">
-      </div>
+      <div><label class="lbl">Цвет кода</label><div class="color"><input type="color" id="fg"><output id="fgv"></output></div></div>
+      <div><label class="lbl">Цвет фона</label><div class="color"><input type="color" id="bg"><output id="bgv"></output></div></div>
+      <div class="grow"><label class="lbl">Размер</label>
+        <select id="size"><option value="300">300 px</option><option value="500">500 px</option><option value="800">800 px</option><option value="1000">1000 px</option></select></div>
+    </div>
+    <div class="row">
+      <div class="grow"><label class="lbl">Коррекция ошибок</label>
+        <select id="ec"><option value="L">L — 7%</option><option value="M">M — 15%</option><option value="Q">Q — 25%</option><option value="H">H — 30%</option></select></div>
+      <div class="grow"><label class="lbl">Логотип в центре</label><input type="file" id="logo" accept="image/*"></div>
     </div>
 
     <div class="row actions">
-      <button class="btn primary" id="genBtn">⚡ Сгенерировать</button>
-      <button class="btn ghost" id="resetBtn">Сбросить настройки</button>
+      <button class="btn primary big" id="genBtn">⚡ Сгенерировать</button>
+      <button class="btn ghost js-style">🎨 Оформление</button>
+      <button class="btn ghost" id="resetBtn">↺ Сбросить</button>
     </div>
     <p class="hint">Изменения применяются только после нажатия «Сгенерировать».</p>
   </section>
 
-  <!-- ПРЕДПРОСМОТР -->
-  <section class="card preview-card">
-    <h2>Предпросмотр</h2>
-    <div class="preview" id="preview">
-      <p class="placeholder" id="placeholder">Здесь появится ваш QR-код.<br>Выберите настройки и нажмите «Сгенерировать».</p>
-    </div>
+  <section class="card">
+    <h2><b class="step">3</b> Результат</h2>
+    <div class="preview"><div id="qrBox"></div></div>
+    <p class="meta" id="meta">Загрузка…</p>
 
     <div class="row actions center">
       <div class="split" id="saveWrap">
-        <button class="btn primary" id="saveMain">💾 Сохранить (PNG)</button>
-        <button class="btn primary arrow" id="saveArrow" aria-label="Выбрать формат" aria-expanded="false">▾</button>
+        <button class="btn primary" id="saveMain">💾 Сохранить PNG</button>
+        <button class="btn primary arrow" id="saveArrow" aria-label="Выбрать формат">▾</button>
         <div class="menu" id="saveMenu" hidden>
-          <button data-ext="png">PNG</button>
-          <button data-ext="jpeg">JPEG</button>
-          <button data-ext="webp">WEBP</button>
-          <button data-ext="svg">SVG (вектор)</button>
+          <button data-ext="png">PNG</button><button data-ext="jpeg">JPEG</button>
+          <button data-ext="webp">WEBP</button><button data-ext="svg">SVG (вектор)</button>
         </div>
       </div>
       <button class="btn ghost" id="openBtn">🔗 Открыть содержимое</button>
+      <button class="btn ghost" id="copyImg">📋 Копировать</button>
     </div>
   </section>
 </main>
 
-<!-- ОКНО ОФОРМЛЕНИЯ -->
+<footer class="foot">QR Studio · коды создаются прямо в браузере, ваши данные никуда не отправляются</footer>
+
 <dialog id="styleDlg">
-  <div class="dlg-head"><h3>Оформление QR-кода</h3><button class="x" data-close>✕</button></div>
-  <label class="lbl">Форма точек</label>
-  <div class="chips" id="dotChips"></div>
-  <label class="lbl">Форма внешних углов</label>
-  <div class="chips" id="cornerChips"></div>
-  <label class="lbl">Форма внутренних углов</label>
-  <div class="chips" id="cdotChips"></div>
+  <div class="dlg-head"><h3>🎨 Оформление QR-кода</h3><button class="x" data-close>✕</button></div>
+  <label class="lbl">Форма точек</label><div class="chips" id="dotChips"></div>
+  <label class="lbl">Внешние углы</label><div class="chips" id="cornerChips"></div>
+  <label class="lbl">Внутренние углы</label><div class="chips" id="cdotChips"></div>
   <label class="lbl check"><input type="checkbox" id="grad"> Градиент вместо одного цвета</label>
-  <div class="row" id="gradRow" hidden>
-    <div><label class="lbl">Второй цвет</label><input type="color" id="fg2" value="#7c3aed"></div>
-  </div>
+  <div id="gradRow" hidden><label class="lbl">Второй цвет градиента</label><div class="color"><input type="color" id="fg2"></div></div>
   <div class="row actions"><button class="btn primary" data-close>Готово</button></div>
-  <p class="hint">Не забудьте нажать «Сгенерировать», чтобы применить оформление.</p>
+  <p class="hint">Затем нажмите «Сгенерировать», чтобы применить.</p>
 </dialog>
 
-<!-- ОКНО ИСТОРИИ -->
 <dialog id="historyDlg">
-  <div class="dlg-head"><h3>История генераций</h3><button class="x" data-close>✕</button></div>
+  <div class="dlg-head"><h3>🕘 История генераций</h3><button class="x" data-close>✕</button></div>
   <div id="historyList" class="hist"></div>
   <div class="row actions"><button class="btn ghost" id="clearHist">Очистить историю</button></div>
 </dialog>
 
-<!-- ОКНО СОДЕРЖИМОГО -->
 <dialog id="contentDlg">
-  <div class="dlg-head"><h3>Зашифрованное сообщение</h3><button class="x" data-close>✕</button></div>
+  <div class="dlg-head"><h3>✉️ Зашифрованное сообщение</h3><button class="x" data-close>✕</button></div>
   <pre id="contentText" class="content"></pre>
   <div class="row actions"><button class="btn primary" id="copyBtn">Копировать</button></div>
 </dialog>
 
 <div class="toast" id="toast"></div>
-
-<script src="https://cdn.jsdelivr.net/npm/qr-code-styling@1.5.0/lib/qr-code-styling.js"></script>
-<script src="script.js?v=2"></script>
+<script src="script.js?v=3"></script>
 </body>
 </html>
